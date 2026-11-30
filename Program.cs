@@ -1,25 +1,16 @@
 ﻿
+
 using System;
 
-class Rectangulo
+class Ponto
 {
-    public double largura;
-    public double altura;
+    public int X;
+    public int Y;
 
-    public Rectangulo(double largura, double altura)
+    public Ponto(int x, int y)
     {
-        this.largura = largura;
-        this.altura = altura;
-    }
-
-    public double Area()
-    {
-        return largura * altura;
-    }
-
-    public double Perimetro()
-    {
-        return 2 * (largura + altura);
+        X = x;
+        Y = y;
     }
 }
 
@@ -27,24 +18,20 @@ class Program
 {
     static void Main()
     {
-        Rectangulo r1 = new Rectangulo(5, 3);
-        Rectangulo r2 = new Rectangulo(8, 4);
-        Rectangulo r3 = new Rectangulo(6, 6);
+        Ponto p1 = new Ponto(5, 10);
+        Ponto p2 = new Ponto(5, 10);
 
-        Console.WriteLine("Area R1: " + r1.Area());
-        Console.WriteLine("Area R2: " + r2.Area());
-        Console.WriteLine("Area R3: " + r3.Area());
+        Console.WriteLine(p1 == p2);
 
-        Rectangulo maior = r1;
+        Ponto p3 = p1;
 
-        if (r2.Area() > maior.Area())
-            maior = r2;
+        p3.X = 20;
 
-        if (r3.Area() > maior.Area())
-            maior = r3;
+        Console.WriteLine("P1: X = " + p1.X + ", Y = " + p1.Y);
+        Console.WriteLine("P2: X = " + p2.X + ", Y = " + p2.Y);
+        Console.WriteLine("P3: X = " + p3.X + ", Y = " + p3.Y);
 
-        Console.WriteLine("Maior area: " + maior.Area());
-        Console.WriteLine("Perimetro: " + maior.Perimetro());
+        Console.WriteLine(ReferenceEquals(p1, p2));
+        Console.WriteLine(ReferenceEquals(p1, p3));
     }
 }
-;
