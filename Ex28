@@ -1,0 +1,48 @@
+using System;
+
+class Calculadora
+{
+    public int Somar(int a, int b)
+    {
+        return a + b;
+    }
+
+    public double Somar(double a, double b)
+    {
+        return a + b;
+    }
+
+    public int Somar(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+
+    public int Somar(int[] numeros)
+    {
+        int soma = 0;
+
+        foreach (int n in numeros)
+        {
+            soma += n;
+        }
+
+        return soma;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Calculadora calc = new Calculadora();
+
+        Console.WriteLine(calc.Somar(5, 3));
+        Console.WriteLine(calc.Somar(2.5, 3.5));
+        Console.WriteLine(calc.Somar(1, 2, 3));
+
+        int[] valores = { 2, 4, 6, 8 };
+
+        Console.WriteLine(calc.Somar(valores));
+    }
+}
+
